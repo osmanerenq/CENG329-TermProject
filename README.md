@@ -1,0 +1,12 @@
+# Keypad Music Box (MSP430 Assembly)
+
+CENG361 project: a small music toy written in MSP430 assembly language.
+8 keypad keys play notes and light up LEDs, and there are 4 modes:
+free play, record, playback and a bonus game.
+
+## Team
+- Osman <osman@svolnix.com>
+- grkmclk10 <grkmclk10@gmail.com>
+
+## What is done
+- [x] project started: memory map, constants and note frequency tables (01_config_and_data.asm)
