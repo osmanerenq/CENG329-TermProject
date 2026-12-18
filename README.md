@@ -10,3 +10,4 @@ free play, record, playback and a bonus game.
 
 ## What is done
 - [x] project started: memory map, constants and note frequency tables (01_config_and_data.asm)
+- [x] clock, timer and IO init, main loop that switches between modes (02_init_and_main.asm)
