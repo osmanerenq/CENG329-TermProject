@@ -12,3 +12,4 @@ free play, record, playback and a bonus game.
 - [x] project started: memory map, constants and note frequency tables (01_config_and_data.asm)
 - [x] clock, timer and IO init, main loop that switches between modes (02_init_and_main.asm)
 - [x] matrix keypad scanning with debounce (03_matrix_keypad.asm)
+- [x] sound via timers and LED helper routines (04_audio_and_leds.asm)
