@@ -13,3 +13,4 @@ free play, record, playback and a bonus game.
 - [x] clock, timer and IO init, main loop that switches between modes (02_init_and_main.asm)
 - [x] matrix keypad scanning with debounce (03_matrix_keypad.asm)
 - [x] sound via timers and LED helper routines (04_audio_and_leds.asm)
+- [x] freeplay mode, mode switch works with long press and double tap (05_freeplay_mode.asm)
