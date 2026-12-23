@@ -16,3 +16,7 @@ free play, record, playback and a bonus game.
 - [x] freeplay mode, mode switch works with long press and double tap (05_freeplay_mode.asm)
 - [x] record mode, saves note events into a buffer (06_record_mode.asm)
 - [x] playback mode, replays the recording (07_playback_mode.asm)
+- [x] bonus game mode, watchdog ISR and final combined file (08_bonus_game_and_isr.asm, main_combined.asm)
+
+## Done!
+Project finished on Dec 23. Everything is combined in main_combined.asm.
