@@ -15,3 +15,4 @@ free play, record, playback and a bonus game.
 - [x] sound via timers and LED helper routines (04_audio_and_leds.asm)
 - [x] freeplay mode, mode switch works with long press and double tap (05_freeplay_mode.asm)
 - [x] record mode, saves note events into a buffer (06_record_mode.asm)
+- [x] playback mode, replays the recording (07_playback_mode.asm)
