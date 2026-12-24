@@ -5,8 +5,12 @@ CENG361 project: a small music toy written in MSP430 assembly language.
 free play, record, playback and a bonus game.
 
 ## Team
-- Osman <osman@svolnix.com>
-- grkmclk10 <grkmclk10@gmail.com>
+- Ignas KIRKILIONIS 202626901
+- Osman Eren Şahin 202311065
+- Görkem Çelik 202211018
+- Burak Metin 202111416
+- Furkan Ünver 202311081
+
 
 ## What is done
 - [x] project started: memory map, constants and note frequency tables (01_config_and_data.asm)
