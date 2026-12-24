@@ -11,6 +11,8 @@ free play, record, playback and a bonus game.
 - Burak Metin 202111416
 - Furkan Ünver 202311081
 
+The simple schema of the breadboard:
+<img width="1061" height="323" alt="image" src="https://github.com/user-attachments/assets/ebcbb34b-7775-462c-81b2-dec746703759" />
 
 ## What is done
 - [x] project started: memory map, constants and note frequency tables (01_config_and_data.asm)
