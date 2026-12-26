@@ -9,16 +9,19 @@ CENG 329 project: an eight-key musical instrument written **100% in MSP430G2553 
 - Burak Metin — 202111416
 - Furkan Ünver — 202311081
 
+## Demo Video
+- Unlisted YouTube Demonstration: https://www.youtube.com/watch?v=o0csU0jh1eE
+
 ## Breadboard & Circuit Diagram
 ![Circuit Diagram](report%20files/circuit_diagram.png)
 
 ## Toolchain & Setup
 - **IDE:** Texas Instruments Code Composer Studio (CCS 12.x)
 - **Compiler / Assembler:** TI MSP430 CGT (`ti-cgt-msp430_21.6.1.LTS`, `cl430`)
-- **Target Device:** `MSP430G2553` (MSP-EXP430G2ET LaunchPad + 830-point breadboard, 1 MHz calibrated DCO)
+- **Target Device:** `MSP430G2553` (MSP-EXP430G2ET LaunchPad + TT T-ECHNI-C BB-4T7D breadboard, 1 MHz calibrated DCO)
 
 ## Hardware Connections
-- **Power:** LaunchPad `3V3` & `GND` connected to breadboard `+3.3V` and `GND` rails (top and bottom rails bridged). Remove LaunchPad `P1.0` and `P1.6` LED jumpers.
+- **Power:** LaunchPad `3V3` & `GND` connected to breadboard `+3.3V` and `GND` rails. (LaunchPad on-board `P1.0`/`P1.6` jumpers may optionally be removed for maximum buzzer volume.)
 - **8 Note LEDs (active-high, each through 330 Ω to GND):** `P1.0` (C4), `P1.1` (D4), `P1.2` (E4), `P1.3` (F4), `P1.4` (G4), `P1.5` (A4), `P1.7` (B4), `P2.0` (C5).
 - **2 Passive Buzzers (each through 100 Ω to GND):**
   - Buzzer 1 (Melody, `TA0.1` PWM): `P1.6`
