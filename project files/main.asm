@@ -1,3 +1,6 @@
+        .cdecls C,LIST,"msp430.h"
+        .def    RESET
+
 MODE_FREE       .equ    0
 MODE_RECORD     .equ    1
 MODE_PLAYBACK   .equ    2
@@ -23,7 +26,9 @@ GAME_SCORE      .equ    0x0212
 RAND_IDX        .equ    0x0214
 REC_BUF         .equ    0x0220
 
-        .org    0xC000
+        .text
+        .retain
+        .retainrefs
 
 MELODY_CCR0:
         .word   0, 3821, 3404, 3033, 2862, 2550, 2272, 2024, 1910
@@ -618,8 +623,10 @@ WDT_ISR:
         inc.w   &TICK_CNT
         reti
 
-        .org    WDT_VECTOR
+        .sect   ".int10"
         .word   WDT_ISR
 
-        .org    RESET_VECTOR
+        .sect   ".reset"
         .word   RESET
+
+        .end

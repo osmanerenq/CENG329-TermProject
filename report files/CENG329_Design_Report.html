@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CENG 329 Design Report — Eight-Key Musical Instrument (MSP430G2553)</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    color: #1e293b;
+    line-height: 1.5;
+    font-size: 10.5pt;
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 20px;
+    background: #ffffff;
+  }
+  .cover-header {
+    border-bottom: 3px solid #1e3a8a;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+  }
+  .course-tag {
+    font-size: 9.5pt;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #1d4ed8;
+    text-transform: uppercase;
+  }
+  h1 {
+    font-size: 22pt;
+    margin: 6px 0 4px 0;
+    color: #0f172a;
+  }
+  .subtitle {
+    color: #475569;
+    font-size: 11pt;
+    margin: 0 0 12px 0;
+  }
+  .meta-box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-left: 4px solid #1d4ed8;
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin-bottom: 18px;
+  }
+  .meta-box h3 { margin: 0 0 6px 0; font-size: 10.5pt; color: #0f172a; }
+  .team-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 20px;
+    margin: 6px 0 10px 0;
+    font-size: 10pt;
+  }
+  .video-bar {
+    background: #eff6ff;
+    border: 1px dashed #2563eb;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-weight: 600;
+    color: #1e3a8a;
+  }
+  h2 {
+    font-size: 13.5pt;
+    color: #1e3a8a;
+    border-bottom: 1.5px solid #cbd5e1;
+    padding-bottom: 4px;
+    margin: 22px 0 10px 0;
+    page-break-after: avoid;
+  }
+  h3 {
+    font-size: 11pt;
+    color: #0f172a;
+    margin: 14px 0 6px 0;
+    page-break-after: avoid;
+  }
+  p { margin: 6px 0 8px 0; text-align: justify; }
+  ul { margin: 4px 0 10px 0; padding-left: 20px; }
+  li { margin: 3px 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 14px 0;
+    font-size: 9.2pt;
+    page-break-inside: avoid;
+  }
+  th {
+    background: #1e3a8a;
+    color: #ffffff;
+    text-align: left;
+    padding: 6px 8px;
+    font-weight: 600;
+  }
+  td {
+    border: 1px solid #cbd5e1;
+    padding: 5px 8px;
+    vertical-align: top;
+  }
+  tr:nth-child(even) td { background: #f8fafc; }
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    background: #f1f5f9;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-size: 9pt;
+    color: #0f172a;
+  }
+  .figure {
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 10px;
+    background: #ffffff;
+    margin: 10px 0 14px 0;
+    text-align: center;
+    page-break-inside: avoid;
+  }
+  .figure img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+  .caption { font-size: 9pt; color: #475569; margin-top: 6px; font-style: italic; }
+  .photo-placeholder {
+    border: 2px dashed #94a3b8;
+    background: #f8fafc;
+    border-radius: 6px;
+    padding: 36px 20px;
+    text-align: center;
+    color: #475569;
+    margin: 10px 0 14px 0;
+  }
+  .page-break { page-break-before: always; }
+  @media print {
+    body { padding: 0; max-width: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cover-header">
+  <div class="course-tag">Çankaya University &nbsp;/&nbsp; CENG 329 &nbsp;•&nbsp; MSP430G2553 Project Report</div>
+  <h1>Keypad Music Box — Eight-Key Musical Instrument</h1>
+  <p class="subtitle">100% MSP430G2553 Assembly Design Report (Free Play, Record, Playback &amp; Follow the Lights Bonus)</p>
+</div>
+
+<div class="meta-box">
+  <h3>Team Members</h3>
+  <div class="team-grid">
+    <div><strong>Ignas KIRKILIONIS</strong> — 202626901</div>
+    <div><strong>Osman Eren Şahin</strong> — 202311065</div>
+    <div><strong>Görkem Çelik</strong> — 202211018</div>
+    <div><strong>Burak Metin</strong> — 202111416</div>
+    <div><strong>Furkan Ünver</strong> — 202311081</div>
+  </div>
+  <div class="video-bar">
+    Unlisted YouTube Demonstration Video: &nbsp;<span style="color:#b91c1c;">[INSERT UNLISTED YOUTUBE VIDEO LINK HERE]</span>
+  </div>
+</div>
+
+<h2>1. Circuit Diagram</h2>
+<p>
+  Our prototype uses a single <strong>MSP430G2553</strong> (20-pin DIP) powered at 3.3&nbsp;V from the MSP-EXP430G2ET LaunchPad,
+  connected to an 830-point breadboard containing <strong>8 note LEDs</strong>, <strong>2 passive piezo buzzers</strong>, and a
+  <strong>3&times;3 push-button matrix</strong> (8 musical keys + 1 <code>MODE</code> key) with no external ICs required.
+  Top and bottom power/ground rails are bridged to maintain a single common ground across the microcontroller, all 8 LED current-limiting
+  resistors, and both passive buzzers.
+</p>
+<div class="figure">
+  <img src="circuit_diagram.png" alt="MSP430G2553 Eight-Key Musical Instrument Circuit Diagram">
+  <div class="caption">Figure 1: Complete breadboard and circuit wiring diagram showing all MSP430G2553 pins, +3.3&nbsp;V/GND rails, 8 LEDs (330&nbsp;&Omega;), 2 passive buzzers (100&nbsp;&Omega;), and the 3&times;3 push-button matrix.</div>
+</div>
+
+<h2>2. Hardware Design</h2>
+
+<h3>2.1 Labeled Prototype Photograph</h3>
+<div class="photo-placeholder">
+  <strong>[INSERT LABELED PHOTO OF YOUR PHYSICAL BREADBOARD PROTOTYPE HERE]</strong><br>
+  <span style="font-size:9pt;">(Label MSP430G2553 LaunchPad, 8 Note LEDs C4–C5, Buzzer 1, Buzzer 2, 3&times;3 Matrix Keys Do–Do2 &amp; MODE, and +3.3V/GND rails.)</span>
+</div>
+
+<h3>2.2 Component List (Bill of Materials)</h3>
+<table>
+  <thead>
+    <tr><th>Component</th><th>Qty</th><th>Value / Specification</th><th>Role in Circuit</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Microcontroller</td><td>1</td><td>TI MSP430G2553 (DIP-20, 16&nbsp;KB Flash, 512&nbsp;B RAM)</td><td>Main controller, Timer0_A/Timer1_A PWM, WDT timebase, matrix scan</td></tr>
+    <tr><td>Tactile Push Buttons</td><td>9</td><td>4-pin momentary switches (wired diagonally)</td><td>8 musical keys (C4–C5) + 1 <code>MODE</code> key in a 3&times;3 matrix</td></tr>
+    <tr><td>5&nbsp;mm LEDs</td><td>8</td><td>Standard 20&nbsp;mA LEDs (V<sub>f</sub> &approx; 2.0&nbsp;V)</td><td>One dedicated visual indicator per musical note (C4–C5)</td></tr>
+    <tr><td>LED Resistors</td><td>8</td><td>330&nbsp;&Omega; (1/4&nbsp;W, 5%)</td><td>Limits LED current to &approx;3.9&nbsp;mA per pin, safely within MSP430 I/O limits</td></tr>
+    <tr><td>Passive Piezo Buzzers</td><td>2</td><td>Passive electromagnetic/piezo transducers</td><td>Buzzer 1: C major melody (<code>TA0.1</code>); Buzzer 2: harmonic fifth (<code>TA1.1</code>)</td></tr>
+    <tr><td>Buzzer Series Resistors</td><td>2</td><td>100&nbsp;&Omega; (1/4&nbsp;W, 5%)</td><td>Protects GPIO output drivers from excessive peak current</td></tr>
+    <tr><td>Breadboard &amp; Jumpers</td><td>1 set</td><td>830-point solderless breadboard + M-M/M-F wires</td><td>Prototype assembly and LaunchPad power/signal routing</td></tr>
+  </tbody>
+</table>
+
+<h3>2.3 Pin Assignment Table</h3>
+<table>
+  <thead>
+    <tr><th>DIP Pin</th><th>Port</th><th>Direction / Mode</th><th>Connected Component</th><th>Notes</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>1</td><td>VCC</td><td>Power</td><td>+3.3&nbsp;V red rail</td><td>From LaunchPad 3V3 header</td></tr>
+    <tr><td>20</td><td>GND</td><td>Ground</td><td>GND blue rail</td><td>Common ground for MCU, LEDs, buzzers</td></tr>
+    <tr><td>2–7, 15</td><td>P1.0–P1.5, P1.7</td><td>GPIO Out (<code>P1DIR=1</code>)</td><td>LED1 (C4) through LED7 (B4)</td><td>Active-high via 330&nbsp;&Omega; to GND; remove LaunchPad P1.0 jumper</td></tr>
+    <tr><td>8</td><td>P2.0</td><td>GPIO Out (<code>P2DIR.0=1</code>)</td><td>LED8 (High Do / C5)</td><td>Active-high via 330&nbsp;&Omega; to GND</td></tr>
+    <tr><td>14</td><td>P1.6</td><td>Timer0_A PWM (<code>P1SEL.6=1</code>)</td><td>Buzzer 1 (+) — Main Melody</td><td><code>TA0.1</code> <code>OUTMOD_7</code>; remove LaunchPad P1.6 green LED jumper</td></tr>
+    <tr><td>9</td><td>P2.1</td><td>Timer1_A PWM (<code>P2SEL.1=1</code>)</td><td>Buzzer 2 (+) — Harmonic Fifth</td><td><code>TA1.1</code> <code>OUTMOD_7</code></td></tr>
+    <tr><td>10–12</td><td>P2.2, P2.3, P2.4</td><td>GPIO Out (<code>P2DIR=1</code>)</td><td>Matrix Rows R0, R1, R2</td><td>Idle HIGH; driven LOW one row at a time during scan</td></tr>
+    <tr><td>13, 19, 18</td><td>P2.5, P2.6, P2.7</td><td>GPIO In + Pull-Up (<code>P2REN=1</code>)</td><td>Matrix Columns C0, C1, C2</td><td><code>P2SEL</code> bits 6 &amp; 7 cleared in firmware to disable XIN/XOUT</td></tr>
+  </tbody>
+</table>
+
+<h3>2.4 Hardware Design Justifications</h3>
+<ul>
+  <li><strong>Solving the 16-GPIO Pin Budget (3&times;3 Matrix):</strong> Wiring 8 buttons, 8 LEDs, 2 buzzers, and a mode button individually requires 19 GPIO pins, exceeding the MSP430G2553's 16 available I/O pins. Organizing all 9 buttons into a 3&times;3 matrix reduces button I/O from 9 pins to 6 pins (<code>P2.2–P2.7</code>), fitting all 16 signals cleanly without any external shift register or decoder IC.</li>
+  <li><strong>Internal Pull-Ups &amp; <code>P2SEL</code> Configuration:</strong> Enabling <code>P2REN</code> with <code>P2OUT</code> high on columns <code>P2.5–P2.7</code> eliminates external pull-up resistors. Because <code>P2.6</code> and <code>P2.7</code> default to crystal functions (<code>P2SEL = 0xC0</code> at reset), firmware explicitly writes <code>mov.b #BIT1, &amp;P2SEL</code> so only <code>P2.1</code> uses Timer1_A while <code>P2.6/P2.7</code> operate as normal digital inputs.</li>
+  <li><strong>Resistor Sizing:</strong> At 3.3&nbsp;V supply and V<sub>f</sub> &approx; 2.0&nbsp;V, a 330&nbsp;&Omega; series resistor limits each LED to (3.3 &minus; 2.0)/330 &approx; 3.9&nbsp;mA, ensuring safe total port current even when all 8 LEDs flash together (&approx;31&nbsp;mA total). Each passive buzzer uses a 100&nbsp;&Omega; series resistor to limit peak switching current while keeping volume clearly audible.</li>
+  <li><strong>Audible Role of Both Buzzers:</strong> <strong>Buzzer 1</strong> (<code>P1.6</code>, <code>Timer0_A</code>) plays the fundamental C major melody (C4–C5), while <strong>Buzzer 2</strong> (<code>P2.1</code>, <code>Timer1_A</code>) simultaneously plays a synchronized <strong>perfect fifth harmony</strong> (G4–G5) in Free Play, Record, and Playback. In the Follow the Lights bonus game, both buzzers also generate a distinct low-frequency dissonant buzz (~130&nbsp;Hz &amp; ~140&nbsp;Hz) on a wrong key or timeout. Hardware PWM (<code>OUTMOD_7</code>, 50% duty) guarantees stable pitch with zero CPU bit-banging jitter.</li>
+</ul>
+
+<div class="page-break"></div>
+
+<h2>3. Firmware and Controls</h2>
+
+<h3>3.1 User Guide</h3>
+<ul>
+  <li><strong>Free Play (Startup Mode):</strong> Press and hold any of the 8 musical keys (<code>K1</code> Do through <code>K8</code> High Do) to sound its melody + fifth harmony and illuminate only its matching LED. Releasing the key silences both buzzers and turns off the LED immediately.</li>
+  <li><strong>Record Mode:</strong> From Free Play, give the <code>MODE</code> key (<code>K9</code>) a <strong>single short press</strong>. All 8 LEDs flash twice to confirm Record mode. Recording begins on the first key press (skipping leading silence) while live audio and LEDs operate normally. Press <code>MODE</code> once more to stop recording; the instrument flashes once and automatically enters Playback.</li>
+  <li><strong>Playback Mode:</strong> Hands off the keys. The recorded melody replays with synchronized LEDs, dual buzzers, and silent rests, then automatically returns to Free Play. To replay an existing recording from Free Play, <strong>long-press <code>MODE</code> (&ge; 0.41&nbsp;s)</strong>. If no recording exists yet, all LEDs flash 3 times and the instrument safely returns to Free Play.</li>
+  <li><strong>Bonus — Follow the Lights:</strong> From Free Play, <strong>double-tap <code>MODE</code></strong> (two short presses within ~0.33&nbsp;s). An LED1&rarr;LED8 intro sweep starts an 8-cue round (~1.23&nbsp;s response window per cue). Correct presses earn +1 point and play the note; wrong keys or timeouts trigger an unmistakable alternating 8-LED miss animation + low buzz. After 8 cues, the final score (0–8) is displayed as a lit LED bar graph for ~1.5&nbsp;s before returning to Free Play.</li>
+</ul>
+
+<h3>3.2 System State Diagram</h3>
+<div class="figure">
+  <svg viewBox="0 0 760 230" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:Segoe UI,Arial,sans-serif;">
+    <defs>
+      <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e3a8a"/>
+      </marker>
+    </defs>
+    <!-- RESET -->
+    <circle cx="42" cy="115" r="14" fill="#0f172a"/>
+    <text x="42" y="145" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">RESET</text>
+    <line x1="56" y1="115" x2="108" y2="115" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arr)"/>
+    <!-- FREE PLAY -->
+    <rect x="112" y="82" width="142" height="66" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>
+    <text x="183" y="110" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">FREE PLAY</text>
+    <text x="183" y="128" text-anchor="middle" font-size="10" fill="#334155">CUR_MODE = 0</text>
+    <!-- RECORD -->
+    <rect x="355" y="18" width="142" height="62" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/>
+    <text x="426" y="45" text-anchor="middle" font-size="13" font-weight="700" fill="#991b1b">RECORD</text>
+    <text x="426" y="62" text-anchor="middle" font-size="10" fill="#334155">CUR_MODE = 1</text>
+    <!-- PLAYBACK -->
+    <rect x="580" y="82" width="150" height="66" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+    <text x="655" y="110" text-anchor="middle" font-size="13" font-weight="700" fill="#166534">PLAYBACK</text>
+    <text x="655" y="128" text-anchor="middle" font-size="10" fill="#334155">CUR_MODE = 2</text>
+    <!-- BONUS GAME -->
+    <rect x="355" y="152" width="142" height="62" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+    <text x="426" y="179" text-anchor="middle" font-size="13" font-weight="700" fill="#92400e">FOLLOW LIGHTS</text>
+    <text x="426" y="196" text-anchor="middle" font-size="10" fill="#334155">CUR_MODE = 3 (Bonus)</text>
+    <!-- Arrows -->
+    <path d="M 220 82 Q 260 44 351 46" fill="none" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arr)"/>
+    <text x="275" y="40" text-anchor="middle" font-size="10" font-weight="600" fill="#991b1b">MODE short tap</text>
+
+    <path d="M 497 48 Q 565 50 612 80" fill="none" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arr)"/>
+    <text x="585" y="46" text-anchor="middle" font-size="10" font-weight="600" fill="#166534">MODE tap (stop)</text>
+
+    <path d="M 254 106 L 576 106" fill="none" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arr)"/>
+    <text x="426" y="100" text-anchor="middle" font-size="10" font-weight="600" fill="#1e3a8a">MODE long press (&ge;0.41s)</text>
+
+    <path d="M 580 124 L 258 124" fill="none" stroke="#16a34a" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arr)"/>
+    <text x="426" y="139" text-anchor="middle" font-size="10" font-weight="600" fill="#166534">Melody ends / empty buffer</text>
+
+    <path d="M 215 148 Q 255 186 351 186" fill="none" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arr)"/>
+    <text x="268" y="196" text-anchor="middle" font-size="10" font-weight="600" fill="#92400e">MODE double-tap</text>
+
+    <path d="M 355 170 Q 285 162 246 144" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arr)"/>
+    <text x="308" y="160" text-anchor="middle" font-size="9.5" fill="#92400e">8 cues done / MODE</text>
+  </svg>
+  <div class="caption">Figure 2: Firmware finite state machine implemented in <code>main_loop</code>.</div>
+</div>
+
+<h3>3.3 Program Architecture, Subroutines, Interrupts &amp; Registers</h3>
+<p>
+  The firmware is organized into 8 modular assembly files (<code>01_config_and_data.asm</code> through <code>08_bonus_game_and_isr.asm</code>)
+  combined into <code>main.asm</code>. At reset, calibrated 1&nbsp;MHz DCO constants (<code>CALBC1_1MHZ</code>, <code>CALDCO_1MHZ</code>) are loaded,
+  and the Watchdog Timer is configured in interval timer mode (<code>WDT_MDLY_8</code>) to fire <code>WDT_ISR</code> every 8,192 cycles (<strong>8.192&nbsp;ms</strong>),
+  incrementing the 16-bit RAM counter <code>TICK_CNT</code> directly in memory without modifying any CPU registers.
+</p>
+<table>
+  <thead>
+    <tr><th>Module / Subroutine</th><th>Primary Registers</th><th>Responsibility</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>RESET</code> / <code>main_loop</code></td><td><code>SP</code>, <code>R4</code></td><td>1&nbsp;MHz clock init, GPIO/matrix/PWM/WDT setup, state-machine dispatcher</td></tr>
+    <tr><td><code>scan_matrix</code> / <code>read_key_debounced</code></td><td><code>R12</code>–<code>R15</code></td><td>3&times;3 row-by-row scan, 3-tick (24.6&nbsp;ms) debounce filter, <code>wait_mode_release</code></td></tr>
+    <tr><td><code>play_note</code> / <code>stop_sound</code> / <code>show_led</code></td><td><code>R5</code>, <code>R12</code>–<code>R14</code></td><td>Loads <code>TA0CCR0/1</code> &amp; <code>TA1CCR0/1</code> (50% duty), drives 8 LEDs, <code>delay_ticks</code>, <code>mode_cue</code></td></tr>
+    <tr><td><code>run_freeplay</code></td><td><code>R6</code>, <code>R12</code>–<code>R15</code></td><td>Tracks active key <code>R6</code> to avoid PWM glitches; detects short/double/long <code>MODE</code> press</td></tr>
+    <tr><td><code>run_record</code> / <code>store_event</code></td><td><code>R12</code>–<code>R15</code></td><td>Measures note/rest tick durations, writes 2-byte events to <code>REC_BUF</code>, guards capacity</td></tr>
+    <tr><td><code>run_playback</code></td><td><code>R7</code>–<code>R9</code>, <code>R12</code></td><td>Iterates <code>REC_LEN</code> events in <code>REC_BUF</code>, syncs LEDs + buzzers, handles empty buffer</td></tr>
+    <tr><td><code>run_game</code> / <code>miss_animation</code> / <code>show_score_bar</code></td><td><code>R5</code>–<code>R9</code>, <code>R12</code>–<code>R13</code></td><td>Follow the Lights 8-cue game, anti-hold check, 8-LED miss animation, score bar</td></tr>
+    <tr><td><code>WDT_ISR</code> (<code>.int10</code>)</td><td>None (RAM direct)</td><td>Executes <code>inc.w &amp;TICK_CNT</code> every 8.192&nbsp;ms and returns via <code>reti</code></td></tr>
+  </tbody>
+</table>
+
+<h3>3.4 Debouncing, Simultaneous Presses &amp; Mode-Change Safety</h3>
+<ul>
+  <li><strong>Button Bounce (Debounce):</strong> <code>read_key_debounced</code> samples <code>scan_matrix</code> once per WDT tick (8.192&nbsp;ms). A new key state is accepted into <code>CUR_KEY</code> only after <code>DEBOUNCE_TICKS = 3</code> consecutive identical readings (~24.6&nbsp;ms), cleanly rejecting mechanical contact bounce.</li>
+  <li><strong>Simultaneous Presses:</strong> <code>scan_matrix</code> scans Row 0 (Keys 1–3), Row 1 (Keys 4–6), then Row 2 (Keys 7–9) in fixed order and returns the first pressed key detected. Thus simultaneous presses resolve deterministically to the lowest-index key with no undefined behavior.</li>
+  <li><strong>Preventing Unwanted Notes on Mode Change:</strong> Whenever <code>MODE</code> (Key 9) is detected, firmware immediately calls <code>stop_sound</code> and <code>all_leds_off</code>, then blocks in <code>wait_mode_release</code> until the button is fully released. Both <code>show_led</code> and <code>play_note</code> explicitly ignore key code 9, guaranteeing mode transitions never sound or record phantom notes.</li>
+</ul>
+
+<div class="page-break"></div>
+
+<h2>4. Recording and Playback Architecture</h2>
+
+<h3>4.1 Timing Resolution &amp; Musical Rhythm Representation</h3>
+<p>
+  At 1&nbsp;MHz SMCLK, <code>WDT_MDLY_8</code> divides the clock by 8,192, giving a fixed timing resolution of <strong>8.192&nbsp;ms per tick</strong> (~122&nbsp;Hz).
+  At a standard tempo of 120&nbsp;BPM (quarter note = 500&nbsp;ms), all five standard musical note and rest durations are cleanly distinguished within a single unsigned 8-bit tick byte (1–255 ticks, up to 2.09&nbsp;s per entry):
+</p>
+<table>
+  <thead>
+    <tr><th>Musical Duration (Note / Rest)</th><th>Beats (4/4)</th><th>Duration @ 120 BPM</th><th>Measured WDT Ticks (8.192 ms)</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Sixteenth note / rest</td><td>1/4 beat</td><td>125 ms</td><td>&approx; 15 ticks (<code>0x0F</code>)</td></tr>
+    <tr><td>Eighth note / rest</td><td>1/2 beat</td><td>250 ms</td><td>&approx; 31 ticks (<code>0x1F</code>)</td></tr>
+    <tr><td>Quarter note / rest</td><td>1 beat</td><td>500 ms</td><td>&approx; 61 ticks (<code>0x3D</code>)</td></tr>
+    <tr><td>Half note / rest</td><td>2 beats</td><td>1,000 ms</td><td>&approx; 122 ticks (<code>0x7A</code>)</td></tr>
+    <tr><td>Whole note / rest</td><td>4 beats</td><td>2,000 ms</td><td>&approx; 244 ticks (<code>0xF4</code>)</td></tr>
+  </tbody>
+</table>
+<p>
+  If a player holds a note or rest longer than 255 ticks (~2.09&nbsp;s), <code>run_record</code> automatically emits a 255-tick event chunk and continues measuring without overflow.
+  Because every release between two presses of the same key records a <code>note = 0</code> rest event, repeated presses of the same key remain strictly separate.
+</p>
+
+<h3>4.2 Recording Format, RAM Map &amp; Capacity</h3>
+<ul>
+  <li><strong>Event Format (2 bytes/event):</strong> Byte 0 = <code>note_id</code> (<code>0</code> = rest, <code>1..8</code> = C4..C5); Byte 1 = <code>duration_ticks</code> (<code>1..255</code>).</li>
+  <li><strong>RAM Layout (512&nbsp;B total, <code>0x0200–0x03FF</code>):</strong>
+    <ul>
+      <li><code>0x0200–0x021F</code> (32&nbsp;B): Runtime variables (<code>TICK_CNT</code>, <code>CUR_MODE</code>, <code>REC_LEN</code>, debounce &amp; game state).</li>
+      <li><code>0x0220–0x039F</code> (<strong>384&nbsp;B</strong>): <code>REC_BUF</code> storing up to <strong><code>MAX_EVENTS = 192</code></strong> note/rest events (&approx;96 notes with rests).</li>
+      <li><code>0x03A0–0x03FF</code> (96&nbsp;B): Hardware stack growing downward from <code>__STACK_END = 0x0400</code>.</li>
+    </ul>
+  </li>
+  <li><strong>Behavior When Storage Fills:</strong> Before every write, <code>store_event</code> checks <code>cmp.w #MAX_EVENTS, &amp;REC_LEN</code>. Once 192 events are stored, further writes are safely ignored without corrupting the stack, while live audio/LEDs and the <code>MODE</code> button remain fully responsive.</li>
+</ul>
+
+<h3>4.3 Stored Data Example (Performance to RAM Mapping)</h3>
+<p>
+  Table below illustrates how a short four-note passage with two different note lengths, a repeated note, and a rest
+  (e.g., <em>Do (eighth) &ndash; rest &ndash; Do (quarter) &ndash; Sol (eighth)</em>) is stored inside <code>REC_BUF</code> starting at <code>0x0220</code>:
+</p>
+<table>
+  <thead>
+    <tr><th>RAM Address</th><th>Byte 0 (<code>note_id</code>)</th><th>Byte 1 (<code>ticks</code>)</th><th>Musical Meaning</th><th>Playback Action</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>0x0220–0x0221</code></td><td><code>0x01</code> (1)</td><td><code>0x1E</code> (30)</td><td>C4 (Do), &approx;246&nbsp;ms (eighth)</td><td>LED1 ON; BZ1=261.6&nbsp;Hz, BZ2=392.0&nbsp;Hz</td></tr>
+    <tr><td><code>0x0222–0x0223</code></td><td><code>0x00</code> (0)</td><td><code>0x0C</code> (12)</td><td>Rest, &approx;98&nbsp;ms (separates repeated Do)</td><td>All LEDs OFF; both buzzers silent</td></tr>
+    <tr><td><code>0x0224–0x0225</code></td><td><code>0x01</code> (1)</td><td><code>0x3D</code> (61)</td><td>C4 (Do), &approx;500&nbsp;ms (quarter)</td><td>LED1 ON; BZ1=261.6&nbsp;Hz, BZ2=392.0&nbsp;Hz</td></tr>
+    <tr><td><code>0x0226–0x0227</code></td><td><code>0x05</code> (5)</td><td><code>0x1F</code> (31)</td><td>G4 (Sol), &approx;254&nbsp;ms (eighth)</td><td>LED5 ON; BZ1=392.0&nbsp;Hz, BZ2=587.3&nbsp;Hz</td></tr>
+  </tbody>
+</table>
+
+<h2>5. Testing and Verification</h2>
+<table>
+  <thead>
+    <tr><th>Test Case</th><th>Procedure</th><th>Expected Result</th><th>Observed Result</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Free Play (All 8 Keys)</td><td>Hold K1–K8 sequentially, then release</td><td>Each key plays exact C4–C5 + 5th harmony &amp; lights only its LED; stops on release</td><td>Pass — all 8 pitches &amp; LEDs verified</td></tr>
+    <tr><td>Record &amp; Playback</td><td>Tap MODE, play melody with long/short notes + rest, tap MODE</td><td>Replays exact order, distinct durations &amp; silent rests with synced LEDs; returns to Free Play</td><td>Pass — timing &amp; LED sync preserved</td></tr>
+    <tr><td>Repeated Same Note</td><td>Record two consecutive C4 presses separated by brief release</td><td>Stored as <code>[1, d1], [0, rest], [1, d2]</code>; replayed as two distinct notes</td><td>Pass — gap clearly audible &amp; visible</td></tr>
+    <tr><td>Empty Playback</td><td>Reset MCU, long-press MODE before any recording</td><td>No crash/lockup; 3 warning flashes, returns to Free Play</td><td>Pass — instrument remains usable</td></tr>
+    <tr><td>Full Storage</td><td>Record &gt; 192 note/rest transitions</td><td>Stops writing at <code>REC_LEN = 192</code> without stack overflow; plays back 192 events</td><td>Pass — safe clamping verified</td></tr>
+    <tr><td>Bonus: Follow the Lights</td><td>Double-tap MODE; test hit, wrong key, timeout, held key, round end</td><td>+1 on hit; 8-LED alternating miss animation on wrong/timeout; held key ignored; bar score shown</td><td>Pass — all bonus behaviors verified</td></tr>
+  </tbody>
+</table>
+<p>
+  <strong>Issues Encountered &amp; Resolutions:</strong>
+  (1) Columns <code>P2.6</code> and <code>P2.7</code> initially failed to read matrix presses because MSP430G2553 boots with <code>P2SEL = 0xC0</code> (crystal oscillator pins); resolved by explicitly setting <code>mov.b #BIT1, &amp;P2SEL</code>.
+  (2) LaunchPad's on-board green LED on <code>P1.6</code> loaded Buzzer 1's PWM signal; resolved by removing the <code>P1.6</code> (and <code>P1.0</code>) LaunchPad jumpers.
+  (3) Mechanical switch bounce caused false double triggers on <code>MODE</code>; resolved with the 3-tick (~24.6&nbsp;ms) WDT debounce filter and <code>wait_mode_release</code>.
+  <strong>Remaining Limitations:</strong> Single-note monophonic input (one key at a time) and fixed 192-event RAM capacity (~96 notes with rests).
+</p>
+
+<h2>6. Division of Work</h2>
+<table>
+  <thead>
+    <tr><th>Team Member (ID)</th><th>Individual Responsibilities</th><th>Shared Tasks</th><th>Location in Project / Report</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Ignas KIRKILIONIS</strong><br>(202626901)</td><td>System configuration, C major &amp; harmony frequency tables, RAM layout, WDT ISR &amp; vector setup</td><td>Hardware testing, debugging, report review</td><td><code>01_config_and_data.asm</code>, <code>02_init_and_main.asm</code>, Report Sec. 3 &amp; 4</td></tr>
+    <tr><td><strong>Osman Eren Şahin</strong><br>(202311065)</td><td>Circuit &amp; breadboard architecture, 3&times;3 matrix scanner, debounce logic, GitHub repo &amp; README</td><td>Breadboard assembly, end-to-end testing, video demo</td><td><code>03_matrix_keypad.asm</code>, <code>circuit_diagram.png</code>, <code>README.md</code>, Report Sec. 1 &amp; 2</td></tr>
+    <tr><td><strong>Görkem Çelik</strong><br>(202211018)</td><td>Dual passive buzzer Timer0_A/Timer1_A PWM driver, 8-LED display driver, mode cues</td><td>Breadboard wiring, acoustic pitch verification</td><td><code>04_audio_and_leds.asm</code>, <code>05_freeplay_mode.asm</code>, Report Sec. 2.4 &amp; 3.3</td></tr>
+    <tr><td><strong>Burak Metin</strong><br>(202111416)</td><td>Record mode duration/rest capture, RAM ring/buffer boundary safety, Playback engine</td><td>Integration testing, performance data analysis</td><td><code>06_record_mode.asm</code>, <code>07_playback_mode.asm</code>, Report Sec. 4 &amp; 5</td></tr>
+    <tr><td><strong>Furkan Ünver</strong><br>(202311081)</td><td>Optional bonus (Follow the Lights) game loop, anti-hold logic, 8-LED miss animation &amp; score bar</td><td>Full system testing, YouTube demo recording</td><td><code>08_bonus_game_and_isr.asm</code>, Report Sec. 3.1 &amp; 5</td></tr>
+  </tbody>
+</table>
+
+<h2>7. References</h2>
+<ul>
+  <li>Texas Instruments, <em>MSP430G2x53, MSP430G2x13 Mixed-Signal Microcontrollers Datasheet</em> (SLAS735J), 2013.</li>
+  <li>Texas Instruments, <em>MSP430x2xx Family User's Guide</em> (SLAU144J), 2013 — Digital I/O, Timer_A Output Modes, and Watchdog Timer+.</li>
+  <li>ISO 16:1975, <em>Acoustics — Standard Tuning Frequency (A4 = 440&nbsp;Hz)</em> and 12-tone equal-temperament C major scale frequencies.</li>
+</ul>
+
+</body>
+</html>
